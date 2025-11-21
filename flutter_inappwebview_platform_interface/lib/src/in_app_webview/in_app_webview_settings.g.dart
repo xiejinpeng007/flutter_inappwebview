@@ -458,6 +458,11 @@ class InAppWebViewSettings {
   ///- Android native WebView
   bool? enterpriseAuthenticationAppLinkPolicyEnabled;
 
+  ///Enable Web Authentication support for the app.
+  ///When supported, sets WebView WebAuthn integration to "for app".
+  ///The default value is `false`.
+  bool? webAuthenticationSupportForAppEnabled;
+
   ///Sets the fantasy font family name. The default value is `"fantasy"`.
   ///
   ///**Officially Supported Platforms/Implementations**:
@@ -1287,6 +1292,7 @@ class InAppWebViewSettings {
       this.horizontalScrollbarTrackColor,
       this.algorithmicDarkeningAllowed = false,
       this.enterpriseAuthenticationAppLinkPolicyEnabled = true,
+      this.webAuthenticationSupportForAppEnabled = false,
       this.defaultVideoPoster,
       this.requestedWithHeaderOriginAllowList,
       this.disallowOverScroll = false,
@@ -1497,6 +1503,8 @@ class InAppWebViewSettings {
     instance.enableViewportScale = map['enableViewportScale'];
     instance.enterpriseAuthenticationAppLinkPolicyEnabled =
         map['enterpriseAuthenticationAppLinkPolicyEnabled'];
+    instance.webAuthenticationSupportForAppEnabled =
+        map['webAuthenticationSupportForAppEnabled'];
     instance.fantasyFontFamily = map['fantasyFontFamily'];
     instance.fixedFontFamily = map['fixedFontFamily'];
     instance.forceDark = ForceDark.fromNativeValue(map['forceDark']);
@@ -1629,6 +1637,8 @@ class InAppWebViewSettings {
       "enableViewportScale": enableViewportScale,
       "enterpriseAuthenticationAppLinkPolicyEnabled":
           enterpriseAuthenticationAppLinkPolicyEnabled,
+      "webAuthenticationSupportForAppEnabled":
+          webAuthenticationSupportForAppEnabled,
       "fantasyFontFamily": fantasyFontFamily,
       "fixedFontFamily": fixedFontFamily,
       "forceDark": forceDark?.toNativeValue(),

@@ -443,6 +443,11 @@ final public class InAppWebView extends InputAwareWebView implements InAppWebVie
       WebSettingsCompat.setRequestedWithHeaderOriginAllowList(settings, customSettings.requestedWithHeaderOriginAllowList);
     }
 
+    if (customSettings.webAuthenticationSupportForAppEnabled != null && customSettings.webAuthenticationSupportForAppEnabled &&
+            WebViewFeature.isFeatureSupported(WebViewFeature.WEB_AUTHENTICATION)) {
+      WebSettingsCompat.setWebAuthenticationSupport(settings, WebSettingsCompat.WEB_AUTHENTICATION_SUPPORT_FOR_APP);
+    }
+
     contentBlockerHandler.getRuleList().clear();
     for (Map<String, Map<String, Object>> contentBlocker : customSettings.contentBlockers) {
       // compile ContentBlockerTrigger urlFilter
@@ -1114,6 +1119,14 @@ final public class InAppWebView extends InputAwareWebView implements InAppWebVie
             !Util.objEquals(customSettings.requestedWithHeaderOriginAllowList, newCustomSettings.requestedWithHeaderOriginAllowList) &&
             WebViewFeature.isFeatureSupported(WebViewFeature.REQUESTED_WITH_HEADER_ALLOW_LIST)) {
       WebSettingsCompat.setRequestedWithHeaderOriginAllowList(settings, newCustomSettings.requestedWithHeaderOriginAllowList);
+    }
+
+    if (newSettingsMap.get("webAuthenticationSupportForAppEnabled") != null &&
+            !Util.objEquals(customSettings.webAuthenticationSupportForAppEnabled, newCustomSettings.webAuthenticationSupportForAppEnabled) &&
+            WebViewFeature.isFeatureSupported(WebViewFeature.WEB_AUTHENTICATION)) {
+      if (newCustomSettings.webAuthenticationSupportForAppEnabled != null && newCustomSettings.webAuthenticationSupportForAppEnabled) {
+        WebSettingsCompat.setWebAuthenticationSupport(settings, WebSettingsCompat.WEB_AUTHENTICATION_SUPPORT_FOR_APP);
+      }
     }
 
     if (plugin != null) {

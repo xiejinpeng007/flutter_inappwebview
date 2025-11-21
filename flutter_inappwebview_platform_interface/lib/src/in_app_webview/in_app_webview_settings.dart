@@ -999,6 +999,17 @@ as it can cause framerate drops on animations in Android 9 and lower (see [Hybri
   ])
   bool? enterpriseAuthenticationAppLinkPolicyEnabled;
 
+  ///Enable Web Authentication support for the app.
+  ///
+  ///When supported, sets WebView WebAuthn integration to "for app".
+  ///The default value is `false`.
+  @SupportedPlatforms(platforms: [
+    AndroidPlatform(
+        note:
+            "available on Android only if [WebViewFeature.WEB_AUTHENTICATION] feature is supported.")
+  ])
+  bool? webAuthenticationSupportForAppEnabled;
+
   ///When not playing, video elements are represented by a 'poster' image.
   ///The image to use can be specified by the poster attribute of the video tag in HTML.
   ///If the attribute is absent, then a default poster will be used.
@@ -1745,6 +1756,7 @@ as it can cause framerate drops on animations in Android 9 and lower (see [Hybri
     this.horizontalScrollbarTrackColor,
     this.algorithmicDarkeningAllowed = false,
     this.enterpriseAuthenticationAppLinkPolicyEnabled = true,
+    this.webAuthenticationSupportForAppEnabled = false,
     this.defaultVideoPoster,
     this.requestedWithHeaderOriginAllowList,
     this.disallowOverScroll = false,

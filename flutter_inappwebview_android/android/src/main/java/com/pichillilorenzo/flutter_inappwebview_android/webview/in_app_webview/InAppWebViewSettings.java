@@ -127,6 +127,7 @@ public class InAppWebViewSettings implements ISettings<InAppWebViewInterface> {
   public String horizontalScrollbarTrackColor;
   public Boolean algorithmicDarkeningAllowed = false;
   public Boolean enterpriseAuthenticationAppLinkPolicyEnabled = true;
+  public Boolean webAuthenticationSupportForAppEnabled = false;
   @Nullable
   public Map<String, Object> webViewAssetLoader;
   @Nullable
@@ -400,6 +401,9 @@ public class InAppWebViewSettings implements ISettings<InAppWebViewInterface> {
         case "enterpriseAuthenticationAppLinkPolicyEnabled":
           enterpriseAuthenticationAppLinkPolicyEnabled = (Boolean) value;
           break;
+        case "webAuthenticationSupportForAppEnabled":
+          webAuthenticationSupportForAppEnabled = (Boolean) value;
+          break;
         case "allowBackgroundAudioPlaying":
           allowBackgroundAudioPlaying = (Boolean) value;
           break;
@@ -507,6 +511,7 @@ public class InAppWebViewSettings implements ISettings<InAppWebViewInterface> {
     settings.put("horizontalScrollbarTrackColor", horizontalScrollbarTrackColor);
     settings.put("algorithmicDarkeningAllowed", algorithmicDarkeningAllowed);
     settings.put("enterpriseAuthenticationAppLinkPolicyEnabled", enterpriseAuthenticationAppLinkPolicyEnabled);
+    settings.put("webAuthenticationSupportForAppEnabled", webAuthenticationSupportForAppEnabled);
     settings.put("allowBackgroundAudioPlaying", allowBackgroundAudioPlaying);
     settings.put("defaultVideoPoster", defaultVideoPoster);
     settings.put("requestedWithHeaderOriginAllowList",
@@ -601,6 +606,9 @@ public class InAppWebViewSettings implements ISettings<InAppWebViewInterface> {
       }
       if (WebViewFeature.isFeatureSupported(WebViewFeature.ENTERPRISE_AUTHENTICATION_APP_LINK_POLICY)) {
         realSettings.put("enterpriseAuthenticationAppLinkPolicyEnabled", WebSettingsCompat.getEnterpriseAuthenticationAppLinkPolicyEnabled(settings));
+      }
+      if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_AUTHENTICATION)) {
+        realSettings.put("webAuthenticationSupportForAppEnabled", WebSettingsCompat.getWebAuthenticationSupport(settings) == WebSettingsCompat.WEB_AUTHENTICATION_SUPPORT_FOR_APP);
       }
       if (WebViewFeature.isFeatureSupported(WebViewFeature.REQUESTED_WITH_HEADER_ALLOW_LIST)) {
         realSettings.put("requestedWithHeaderOriginAllowList", new ArrayList<>(WebSettingsCompat.getRequestedWithHeaderOriginAllowList(settings)));
